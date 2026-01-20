@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Voorbeeld Participatiekaart</name>
+    <description>Deel je ideeën voor de buurt.</description>
+    <Folder>
+      <name>Groen & Parken</name>
+      <description>Ideeën voor groen in de wijk</description>
+      <Placemark>
+        <name>Nieuwe boom</name>
+        <Point>
+          <coordinates>4.899,52.371,0</coordinates>
+        </Point>
+        <ExtendedData>
+          <Data name="vraag_1" type="text" required="true">
+            <value>Wat wil je toevoegen?</value>
+          </Data>
+          <Data name="vraag_2" type="select" options="Bankje,Speeltoestel,Bloemenperk">
+            <value>Wat past hier het best?</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Verkeer</name>
+      <description>Verkeersveiligheid en routes</description>
+      <Placemark>
+        <name>Gevaarlijke oversteek</name>
+        <LineString>
+          <coordinates>4.9,52.37,0 4.91,52.371,0</coordinates>
+        </LineString>
+        <ExtendedData>
+          <Data name="vraag_1" type="textarea">
+            <value>Beschrijf het probleem</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

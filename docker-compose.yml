@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: partimap_postgis
+    environment:
+      POSTGRES_DB: partimap
+      POSTGRES_USER: partimap
+      POSTGRES_PASSWORD: partimap
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+
+  geoserver:
+    image: kartoza/geoserver:2.23.2
+    container_name: partimap_geoserver
+    environment:
+      GEOSERVER_ADMIN_USER: admin
+      GEOSERVER_ADMIN_PASSWORD: geoserver
+      GEOSERVER_DATA_DIR: /opt/geoserver/data_dir
+    ports:
+      - "8080:8080"
+    volumes:
+      - geoserver_data:/opt/geoserver/data_dir
+    depends_on:
+      - postgis
+
+  backend:
+    image: node:20-alpine
+    container_name: partimap_backend
+    working_dir: /app
+    environment:
+      PORT: "4000"
+      DATABASE_URL: postgresql://partimap:partimap@postgis:5432/partimap
+      GEOSERVER_BASE_URL: https://geo.burosro.nl:8443/geoserver/web/
+      GEOSERVER_BASIC_USER: admin
+      GEOSERVER_BASIC_PASSWORD: geoserver
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - postgis
+
+  frontend:
+    image: node:20-alpine
+    container_name: partimap_frontend
+    working_dir: /app
+    environment:
+      VITE_API_BASE_URL: http://localhost:4000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - backend
+
+volumes:
+  postgis_data:
+  geoserver_data:

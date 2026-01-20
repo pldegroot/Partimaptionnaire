@@ -1,0 +1,52 @@
+{
+  "id": "project-placeholder",
+  "title": "Voorbeeld Participatiekaart",
+  "description": "Deel je ideeën voor de buurt.",
+  "consentText": "Door verder te gaan ga je akkoord met de privacyverklaring.",
+  "themes": [
+    {
+      "id": "groen-&-parken",
+      "title": "Groen & Parken",
+      "description": "Ideeën voor groen in de wijk",
+      "geometryTypes": ["Point"],
+      "questions": [
+        {
+          "id": "vraag_1",
+          "label": "Wat wil je toevoegen?",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "vraag_2",
+          "label": "Wat past hier het best?",
+          "type": "select",
+          "required": false,
+          "options": ["Bankje", "Speeltoestel", "Bloemenperk"]
+        }
+      ]
+    },
+    {
+      "id": "verkeer",
+      "title": "Verkeer",
+      "description": "Verkeersveiligheid en routes",
+      "geometryTypes": ["LineString"],
+      "questions": [
+        {
+          "id": "vraag_1",
+          "label": "Beschrijf het probleem",
+          "type": "textarea",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "base-project-layer",
+      "title": "Inzendingen",
+      "type": "wfs",
+      "url": "https://geo.burosro.nl:8443/geoserver/web/",
+      "layerName": "partimap:contributions"
+    }
+  ]
+}
